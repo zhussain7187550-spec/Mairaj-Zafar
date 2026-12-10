@@ -16,6 +16,7 @@ import { SectionBadge } from './SectionBadge';
 
 interface ServicesProps {
   onSelectServiceForInquiry: (serviceTitle: string) => void;
+  onViewAllServices?: () => void;
 }
 
 const ServiceIcon: React.FC<{ type: ServiceItem['icon'] }> = ({ type }) => {
@@ -34,7 +35,10 @@ const ServiceIcon: React.FC<{ type: ServiceItem['icon'] }> = ({ type }) => {
   }
 };
 
-export const Services: React.FC<ServicesProps> = ({ onSelectServiceForInquiry }) => {
+export const Services: React.FC<ServicesProps> = ({
+  onSelectServiceForInquiry,
+  onViewAllServices,
+}) => {
   const [selectedService, setSelectedService] = useState<ServiceItem | null>(null);
   const [showAllModal, setShowAllModal] = useState(false);
 
@@ -52,7 +56,7 @@ export const Services: React.FC<ServicesProps> = ({ onSelectServiceForInquiry })
 
           <button
             type="button"
-            onClick={() => setShowAllModal(true)}
+            onClick={() => (onViewAllServices ? onViewAllServices() : setShowAllModal(true))}
             className="btn-amber-outline inline-flex cursor-pointer items-center gap-2 rounded-full px-5 py-2 text-xs font-medium sm:text-sm"
           >
             <span>View All Services</span>

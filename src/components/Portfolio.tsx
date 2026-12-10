@@ -19,6 +19,9 @@ import { SectionBadge } from './SectionBadge';
 
 interface PortfolioProps {
   onRequestSimilarProject: (projectTitle: string) => void;
+  featuredLimit?: number;
+  onViewAllProjects?: () => void;
+  showFiltersByDefault?: boolean;
 }
 
 const CATEGORIES = [
@@ -31,15 +34,20 @@ const CATEGORIES = [
   'Print Media',
 ] as const;
 
-export const Portfolio: React.FC<PortfolioProps> = ({ onRequestSimilarProject }) => {
+export const Portfolio: React.FC<PortfolioProps> = ({
+  onRequestSimilarProject,
+  featuredLimit,
+  onViewAllProjects,
+  showFiltersByDefault = false,
+}) => {
   const [selectedCategory, setSelectedCategory] = useState<(typeof CATEGORIES)[number]>('All');
-  const [showFilters, setShowFilters] = useState(false);
+  const [showFilters, setShowFilters] = useState(showFiltersByDefault);
   const [activeProject, setActiveProject] = useState<ProjectItem | null>(null);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [zoomScale, setZoomScale] = useState<number>(1);
   const modalScrollRef = useRef<HTMLDivElement>(null);
 
-  const filteredProjects =
+  const baseProjects =
     selectedCategory === 'All'
       ? PROJECTS
       : PROJECTS.filter((project) =>
@@ -47,6 +55,11 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onRequestSimilarProject })
             ? project.filterCategories.includes(selectedCategory)
             : project.category === selectedCategory,
         );
+
+  const filteredProjects =
+    typeof featuredLimit === 'number' && selectedCategory === 'All'
+      ? baseProjects.slice(0, featuredLimit)
+      : baseProjects;
 
   const { lightboxItems, galleryOffset } = useMemo(() => {
     if (!activeProject) {
@@ -164,12 +177,22 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onRequestSimilarProject })
           <button
             type="button"
             onClick={() => {
-              setShowFilters((prev) => !prev);
-              if (showFilters) setSelectedCategory('All');
+              if (onViewAllProjects) {
+                onViewAllProjects();
+              } else {
+                setShowFilters((prev) => !prev);
+                if (showFilters) setSelectedCategory('All');
+              }
             }}
             className="btn-amber-outline inline-flex cursor-pointer items-center gap-2 rounded-full px-5 py-2 text-xs font-medium sm:text-sm"
           >
-            <span>{showFilters ? 'Show All Projects' : 'View All Projects'}</span>
+            <span>
+              {onViewAllProjects
+                ? 'View All Projects'
+                : showFilters
+                  ? 'Hide Filters'
+                  : 'Filter Projects'}
+            </span>
             <ArrowRight className="h-3.5 w-3.5 text-amber-400" />
           </button>
         </div>
@@ -227,6 +250,8 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onRequestSimilarProject })
                 <img
                   src={project.image}
                   alt={project.title}
+                  loading="lazy"
+                  decoding="async"
                   className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
                 <div
@@ -351,6 +376,8 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onRequestSimilarProject })
                             <img
                               src={item.image}
                               alt={`${activeProject.title} - ${item.title}`}
+                              loading="lazy"
+                              decoding="async"
                               className="h-auto w-full rounded-lg object-contain transition-transform duration-300 group-hover:scale-[1.02]"
                             />
                             <span

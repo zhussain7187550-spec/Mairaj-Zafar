@@ -1,71 +1,22 @@
 import React from 'react';
 import { ArrowUp, Mail, MapPin, Phone } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { NAV_ITEMS, SERVICES } from '../data/portfolioData';
 import { BrandLogo } from './SectionBadge';
 
-interface FooterProps {
-  onNavigate: (id: string) => void;
-}
-
-export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
+export const Footer: React.FC = () => {
+  // Add verified profile URLs here when ready; empty entries stay hidden.
   const socials = [
-    {
-      name: 'Facebook',
-      href: 'https://facebook.com',
-      icon: (
-        <svg viewBox="0 0 24 24" className="h-4 w-4 fill-current" aria-hidden="true">
-          <path d="M13.5 22v-8h2.7l.4-3h-3.1V9.1c0-.9.3-1.5 1.6-1.5h1.6V5c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1V11H8v3h2.3v8h3.2z" />
-        </svg>
-      ),
-    },
-    {
-      name: 'Instagram',
-      href: 'https://instagram.com',
-      icon: (
-        <svg
-          viewBox="0 0 24 24"
-          className="h-4 w-4 fill-none stroke-current"
-          strokeWidth="1.9"
-          aria-hidden="true"
-        >
-          <rect x="3" y="3" width="18" height="18" rx="5" />
-          <circle cx="12" cy="12" r="4" />
-          <circle cx="17.5" cy="6.5" r="1" className="fill-current stroke-none" />
-        </svg>
-      ),
-    },
-    {
-      name: 'LinkedIn',
-      href: 'https://linkedin.com',
-      icon: (
-        <svg viewBox="0 0 24 24" className="h-4 w-4 fill-current" aria-hidden="true">
-          <path d="M6.9 8.5a1.8 1.8 0 1 1 0-3.6 1.8 1.8 0 0 1 0 3.6zM5.3 19V10h3.1v9H5.3zm5.2 0V10h3v1.3h.1c.4-.8 1.5-1.6 3-1.6 3.2 0 3.8 2.1 3.8 4.8V19h-3.1v-3.9c0-.9 0-2.1-1.3-2.1s-1.5 1-1.5 2V19h-3.1z" />
-        </svg>
-      ),
-    },
-    {
-      name: 'Behance',
-      href: 'https://behance.net',
-      icon: (
-        <span className="font-display text-[11px] font-bold tracking-tight" aria-hidden="true">
-          Bē
-        </span>
-      ),
-    },
-    {
-      name: 'YouTube',
-      href: 'https://youtube.com',
-      icon: (
-        <svg viewBox="0 0 24 24" className="h-4 w-4 fill-current" aria-hidden="true">
-          <path d="M21.6 7.2a2.7 2.7 0 0 0-1.9-1.9C18 4.8 12 4.8 12 4.8s-6 0-7.7.5a2.7 2.7 0 0 0-1.9 1.9C2 8.9 2 12 2 12s0 3.1.4 4.8a2.7 2.7 0 0 0 1.9 1.9c1.7.5 7.7.5 7.7.5s6 0 7.7-.5a2.7 2.7 0 0 0 1.9-1.9c.4-1.7.4-4.8.4-4.8s0-3.1-.4-4.8zM10 15.1V8.9l5.2 3.1-5.2 3.1z" />
-        </svg>
-      ),
-    },
-  ];
+    { name: 'LinkedIn', href: '' },
+    { name: 'Contra', href: '' },
+    { name: 'Behance', href: '' },
+    { name: 'Instagram', href: '' },
+    { name: 'Facebook', href: '' },
+    { name: 'YouTube', href: '' },
+  ].filter((social) => Boolean(social.href));
 
-  const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
-    e.preventDefault();
-    onNavigate(id);
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (
@@ -81,7 +32,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-12">
           {/* Brand Summary */}
           <div className="lg:col-span-4">
-            <BrandLogo onClick={() => onNavigate('home')} />
+            <BrandLogo />
 
             <p className="mt-4 max-w-xs text-xs leading-relaxed text-zinc-400 sm:text-sm">
               Helping businesses and individuals build a strong visual presence through creative,
@@ -103,24 +54,14 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             <ul className="mt-4 space-y-2.5">
               {NAV_ITEMS.map((item) => (
                 <li key={item.id}>
-                  <a
-                    href={`#${item.id}`}
-                    onClick={(e) => handleLinkClick(e, item.id)}
+                  <Link
+                    to={item.path}
                     className="text-xs text-zinc-400 transition-colors hover:text-amber-300 sm:text-sm"
                   >
                     {item.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
-              <li>
-                <a
-                  href="#process"
-                  onClick={(e) => handleLinkClick(e, 'process')}
-                  className="text-xs text-zinc-400 transition-colors hover:text-amber-300 sm:text-sm"
-                >
-                  Process
-                </a>
-              </li>
             </ul>
           </div>
 
@@ -130,13 +71,12 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             <ul className="mt-4 space-y-2.5">
               {SERVICES.map((service) => (
                 <li key={service.id}>
-                  <a
-                    href="#services"
-                    onClick={(e) => handleLinkClick(e, 'services')}
+                  <Link
+                    to="/services"
                     className="text-xs text-zinc-400 transition-colors hover:text-amber-300 sm:text-sm"
                   >
                     {service.title}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -170,32 +110,34 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               </li>
             </ul>
 
-            <div className="mt-5 flex items-center gap-2.5">
-              {socials.map((social) => (
-                <a
-                  key={social.name}
-                  href={social.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={social.name}
-                  className="flex h-8 w-8 items-center justify-center rounded-full border border-white/12 bg-white/[0.03] text-zinc-300 transition hover:border-amber-500/50 hover:bg-amber-500/10 hover:text-amber-300"
-                >
-                  {social.icon}
-                </a>
-              ))}
-            </div>
+            {socials.length > 0 && (
+              <div className="mt-5 flex items-center gap-2.5">
+                {socials.map((social) => (
+                  <a
+                    key={social.name}
+                    href={social.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={social.name}
+                    className="flex h-8 w-8 items-center justify-center rounded-full border border-white/12 bg-white/[0.03] text-xs text-zinc-300 transition hover:border-amber-500/50 hover:bg-amber-500/10 hover:text-amber-300"
+                  >
+                    {social.name.slice(0, 2)}
+                  </a>
+                ))}
+              </div>
+            )}
           </div>
         </div>
 
         {/* Bottom Copyright & Back-to-Top Bar */}
         <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 sm:flex-row">
           <p className="text-center text-xs text-zinc-400">
-            © 2026 Build with Mairaj Zafar. All Rights Reserved.
+            © {new Date().getFullYear()} Build with Mairaj Zafar. All Rights Reserved.
           </p>
 
           <button
             type="button"
-            onClick={() => onNavigate('home')}
+            onClick={scrollToTop}
             className="btn-amber-outline inline-flex cursor-pointer items-center gap-2 rounded-full px-4 py-1.5 text-xs font-medium text-zinc-200"
           >
             <span>Back to Top</span>

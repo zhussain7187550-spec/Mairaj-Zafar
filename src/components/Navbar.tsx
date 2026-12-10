@@ -1,22 +1,13 @@
 import React, { useState } from 'react';
 import { Menu, X } from 'lucide-react';
+import { NavLink, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { NAV_ITEMS } from '../data/portfolioData';
 import { BrandLogo } from './SectionBadge';
 
-interface NavbarProps {
-  activeSection: string;
-  onNavigate: (id: string) => void;
-}
-
-export const Navbar: React.FC<NavbarProps> = ({ activeSection, onNavigate }) => {
+export const Navbar: React.FC = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
-
-  const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
-    e.preventDefault();
-    setMobileOpen(false);
-    onNavigate(id);
-  };
+  const location = useLocation();
 
   return (
     <header className="sticky top-0 z-50 px-4 pt-4 sm:px-6 lg:px-8">
@@ -31,17 +22,16 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, onNavigate }) => 
             className="pointer-events-none absolute -left-2 -top-2 h-12 w-32 rounded-full bg-amber-500/15 blur-xl"
           />
 
-          <BrandLogo onClick={() => onNavigate('home')} />
+          <BrandLogo onClick={() => setMobileOpen(false)} />
 
           {/* Desktop Navigation */}
           <ul className="hidden items-center gap-1 md:flex">
             {NAV_ITEMS.map((item) => {
-              const isActive = activeSection === item.id;
+              const isActive = location.pathname === item.path;
               return (
                 <li key={item.id}>
-                  <a
-                    href={`#${item.id}`}
-                    onClick={(e) => handleLinkClick(e, item.id)}
+                  <NavLink
+                    to={item.path}
                     className={`relative inline-flex items-center rounded-full px-4 py-1.5 text-sm font-medium transition-colors duration-200 ${
                       isActive ? 'text-amber-300' : 'text-zinc-300 hover:text-white'
                     }`}
@@ -54,25 +44,25 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, onNavigate }) => 
                       />
                     )}
                     <span className="relative z-10">{item.label}</span>
-                  </a>
+                  </NavLink>
                 </li>
               );
             })}
           </ul>
 
-          {/* Mobile Menu Toggle */}
+          {/* Mobile & Tablet Menu Toggle */}
           <button
             type="button"
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-amber-500/25 bg-white/5 text-zinc-200 transition hover:border-amber-500/50 hover:text-amber-300 md:hidden"
+            className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-amber-500/25 bg-white/5 text-zinc-200 transition hover:border-amber-500/50 hover:text-amber-300 md:hidden"
           >
             {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
         </nav>
 
-        {/* Mobile Drawer */}
+        {/* Mobile & Tablet Drawer */}
         <AnimatePresence>
           {mobileOpen && (
             <motion.div
@@ -84,12 +74,12 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, onNavigate }) => 
             >
               <ul className="flex flex-col gap-1">
                 {NAV_ITEMS.map((item) => {
-                  const isActive = activeSection === item.id;
+                  const isActive = location.pathname === item.path;
                   return (
                     <li key={item.id}>
-                      <a
-                        href={`#${item.id}`}
-                        onClick={(e) => handleLinkClick(e, item.id)}
+                      <NavLink
+                        to={item.path}
+                        onClick={() => setMobileOpen(false)}
                         className={`flex items-center justify-between rounded-xl px-4 py-2.5 text-sm font-medium transition ${
                           isActive
                             ? 'border border-amber-500/40 bg-amber-500/12 text-amber-300'
@@ -98,7 +88,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, onNavigate }) => 
                       >
                         {item.label}
                         {isActive && <span className="h-1.5 w-1.5 rounded-full bg-amber-400" />}
-                      </a>
+                      </NavLink>
                     </li>
                   );
                 })}

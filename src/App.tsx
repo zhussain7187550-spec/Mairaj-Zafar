@@ -1,100 +1,71 @@
-import { useEffect, useState } from 'react';
-import { About } from './components/About';
-import { Contact } from './components/Contact';
+import { useEffect } from 'react';
+import { MotionConfig } from 'framer-motion';
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { Footer } from './components/Footer';
-import { Hero } from './components/Hero';
 import { Navbar } from './components/Navbar';
-import { Portfolio } from './components/Portfolio';
-import { Process } from './components/Process';
-import { Services } from './components/Services';
-import { Skills } from './components/Skills';
-import { NAV_ITEMS } from './data/portfolioData';
+import { AboutPage } from './pages/AboutPage';
+import { ContactPage } from './pages/ContactPage';
+import { HomePage } from './pages/HomePage';
+import { PortfolioPage } from './pages/PortfolioPage';
+import { ServicesPage } from './pages/ServicesPage';
 
-export function App() {
-  const [activeSection, setActiveSection] = useState<string>('home');
-  const [prefilledSubject, setPrefilledSubject] = useState<string>('');
+function ScrollToTop() {
+  const { pathname } = useLocation();
 
   useEffect(() => {
-    const sectionIds = NAV_ITEMS.map((item) => item.id);
-    const elements = sectionIds
-      .map((id) => document.getElementById(id))
-      .filter((el): el is HTMLElement => el !== null);
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+  }, [pathname]);
 
-    if (elements.length === 0) return;
+  return null;
+}
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-
-        if (visible.length > 0) {
-          setActiveSection(visible[0].target.id);
-        }
-      },
-      {
-        rootMargin: '-25% 0px -55% 0px',
-        threshold: [0.1, 0.35, 0.6],
-      },
-    );
-
-    elements.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
-  }, []);
-
-  const navigateTo = (id: string) => {
-    setActiveSection(id);
-    const target = document.getElementById(id);
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  };
-
-  const handleInquiry = (subjectText: string) => {
-    setPrefilledSubject(subjectText);
-    navigateTo('contact');
-  };
-
+export function App() {
   return (
-    <div className="relative min-h-screen overflow-x-clip bg-[#080a0f] text-zinc-100">
-      {/* Ambient Background Layers matching screenshot light streaks & radial amber warmth */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none fixed inset-0 z-0 bg-amber-atmosphere"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none fixed -left-16 top-20 z-0 h-[540px] w-56 vertical-light-streaks opacity-65"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none fixed -right-16 top-16 z-0 h-[560px] w-64 vertical-light-streaks opacity-70"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none fixed -left-16 top-[56%] z-0 h-[420px] w-52 vertical-light-streaks opacity-55"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none fixed -right-16 top-[68%] z-0 h-[420px] w-52 vertical-light-streaks opacity-55"
-      />
+    <MotionConfig reducedMotion="user">
+      <BrowserRouter>
+      <ScrollToTop />
+      <div className="relative min-h-screen overflow-x-clip bg-[#080a0f] text-zinc-100">
+        {/* Ambient Background Layers */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none fixed inset-0 z-0 bg-amber-atmosphere"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none fixed -left-16 top-20 z-0 h-[540px] w-56 vertical-light-streaks opacity-65"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none fixed -right-16 top-16 z-0 h-[560px] w-64 vertical-light-streaks opacity-70"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none fixed -left-16 top-[56%] z-0 h-[420px] w-52 vertical-light-streaks opacity-55"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none fixed -right-16 top-[68%] z-0 h-[420px] w-52 vertical-light-streaks opacity-55"
+        />
 
-      <div className="relative z-10 flex min-h-screen flex-col">
-        <Navbar activeSection={activeSection} onNavigate={navigateTo} />
+        <div className="relative z-10 flex min-h-screen flex-col">
+          <Navbar />
 
-        <main className="flex-1">
-          <Hero onNavigate={navigateTo} />
-          <About />
-          <Services onSelectServiceForInquiry={(title) => handleInquiry(`${title} Inquiry`)} />
-          <Portfolio onRequestSimilarProject={(title) => handleInquiry(`Similar to: ${title}`)} />
-          <Skills />
-          <Process />
-          <Contact prefilledSubject={prefilledSubject} />
-        </main>
+          <main className="flex-1">
+            <Routes>
+              <Route path="/" element={<HomePage />} />
+              <Route path="/about" element={<AboutPage />} />
+              <Route path="/services" element={<ServicesPage />} />
+              <Route path="/portfolio" element={<PortfolioPage />} />
+              <Route path="/contact" element={<ContactPage />} />
+              <Route path="*" element={<Navigate to="/" replace />} />
+            </Routes>
+          </main>
 
-        <Footer onNavigate={navigateTo} />
+          <Footer />
+        </div>
       </div>
-    </div>
+    </BrowserRouter>
+    </MotionConfig>
   );
 }
 

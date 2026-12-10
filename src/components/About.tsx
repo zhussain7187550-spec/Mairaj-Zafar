@@ -1,9 +1,14 @@
 import React from 'react';
-import { Briefcase, Calendar, MapPin } from 'lucide-react';
+import { ArrowRight, Briefcase, Calendar, MapPin } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { SectionBadge } from './SectionBadge';
 
-export const About: React.FC = () => {
+interface AboutProps {
+  showLearnMore?: boolean;
+  onLearnMore?: () => void;
+}
+
+export const About: React.FC<AboutProps> = ({ showLearnMore = false, onLearnMore }) => {
   const highlights = [
     { icon: MapPin, label: 'Pakistan' },
     { icon: Briefcase, label: 'Freelancer' },
@@ -47,6 +52,19 @@ export const About: React.FC = () => {
                 </div>
               ))}
             </div>
+
+            {showLearnMore && onLearnMore && (
+              <div className="mt-6">
+                <button
+                  type="button"
+                  onClick={onLearnMore}
+                  className="btn-amber-outline inline-flex cursor-pointer items-center gap-2 rounded-full px-5 py-2 text-xs font-medium sm:text-sm"
+                >
+                  <span>Learn More</span>
+                  <ArrowRight className="h-3.5 w-3.5 text-amber-400" />
+                </button>
+              </div>
+            )}
           </div>
         </motion.div>
       </div>

@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 
 interface SectionBadgeProps {
   children: React.ReactNode;
@@ -23,8 +24,8 @@ export const SectionBadge: React.FC<SectionBadgeProps> = ({ children, className 
 };
 
 export const BrandLogo: React.FC<{ onClick?: () => void }> = ({ onClick }) => (
-  <a
-    href="#home"
+  <Link
+    to="/"
     onClick={onClick}
     className="group inline-flex items-center gap-2.5 text-base font-medium tracking-tight text-zinc-100 transition-opacity hover:opacity-95"
   >
@@ -36,5 +37,5 @@ export const BrandLogo: React.FC<{ onClick?: () => void }> = ({ onClick }) => (
       <span className="text-zinc-200">Build with </span>
       <span className="font-bold text-white">Mairaj Zafar</span>
     </span>
-  </a>
+  </Link>
 );

@@ -1,6 +1,7 @@
 export interface NavItem {
   id: string;
   label: string;
+  path: string;
 }
 
 export interface ServiceItem {
@@ -54,12 +55,11 @@ export interface ProcessStep {
 }
 
 export const NAV_ITEMS: NavItem[] = [
-  { id: 'home', label: 'Home' },
-  { id: 'about', label: 'About' },
-  { id: 'services', label: 'Services' },
-  { id: 'portfolio', label: 'Portfolio' },
-  { id: 'skills', label: 'Skills' },
-  { id: 'contact', label: 'Contact' },
+  { id: 'home', label: 'Home', path: '/' },
+  { id: 'about', label: 'About', path: '/about' },
+  { id: 'services', label: 'Services', path: '/services' },
+  { id: 'portfolio', label: 'Portfolio', path: '/portfolio' },
+  { id: 'contact', label: 'Contact', path: '/contact' },
 ];
 
 export const SERVICES: ServiceItem[] = [

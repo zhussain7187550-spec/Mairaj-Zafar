@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Check, Copy, Mail, MapPin, Phone, Send } from 'lucide-react';
+import { Check, Copy, Loader2, Mail, MapPin, MessageCircle, Phone, Send } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { SectionBadge } from './SectionBadge';
 
@@ -13,6 +13,7 @@ export const Contact: React.FC<ContactProps> = ({ prefilledSubject = '' }) => {
   const [subject, setSubject] = useState('');
   const [message, setMessage] = useState('');
   const [copiedEmail, setCopiedEmail] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState('');
 
@@ -33,18 +34,49 @@ export const Contact: React.FC<ContactProps> = ({ prefilledSubject = '' }) => {
     }
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!name.trim() || !email.trim() || !message.trim()) {
       setError('Please fill in your name, email, and project message.');
       return;
     }
+
     setError('');
-    setSubmitted(true);
-    setName('');
-    setEmail('');
-    setSubject('');
-    setMessage('');
+    setSubmitted(false);
+    setSubmitting(true);
+
+    try {
+      const response = await fetch('https://formsubmit.co/ajax/mairajadvertising@gmail.com', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          name: name.trim(),
+          email: email.trim(),
+          subject: subject.trim() || 'Portfolio Inquiry',
+          message: message.trim(),
+          _subject: `Portfolio Inquiry: ${subject.trim() || 'New Project'}`,
+        }),
+      });
+
+      if (!response.ok) {
+        throw new Error('Unable to send message right now.');
+      }
+
+      setSubmitted(true);
+      setName('');
+      setEmail('');
+      setSubject('');
+      setMessage('');
+    } catch {
+      setError(
+        'Email delivery could not be completed automatically. Please use WhatsApp or email mairajadvertising@gmail.com directly.',
+      );
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -108,6 +140,16 @@ export const Contact: React.FC<ContactProps> = ({ prefilledSubject = '' }) => {
                 <MapPin className="h-4 w-4 shrink-0 text-amber-400" />
                 <span>Karachi, Pakistan</span>
               </div>
+
+              <a
+                href="https://wa.me/923013336709"
+                target="_blank"
+                rel="noreferrer"
+                className="btn-amber-outline flex items-center justify-center gap-2.5 rounded-xl px-4 py-3 text-xs font-semibold text-amber-300 sm:text-sm"
+              >
+                <MessageCircle className="h-4 w-4 shrink-0 text-amber-400" />
+                <span>Chat on WhatsApp</span>
+              </a>
             </div>
           </motion.div>
 
@@ -224,10 +266,20 @@ export const Contact: React.FC<ContactProps> = ({ prefilledSubject = '' }) => {
               <div className="mt-5 flex justify-end">
                 <button
                   type="submit"
-                  className="btn-amber-primary inline-flex cursor-pointer items-center gap-2 rounded-full px-6 py-2.5 text-sm font-semibold"
+                  disabled={submitting}
+                  className="btn-amber-primary inline-flex cursor-pointer items-center gap-2 rounded-full px-6 py-2.5 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-70"
                 >
-                  <Send className="h-3.5 w-3.5" />
-                  <span>Send Message</span>
+                  {submitting ? (
+                    <>
+                      <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                      <span>Sending...</span>
+                    </>
+                  ) : (
+                    <>
+                      <Send className="h-3.5 w-3.5" />
+                      <span>Send Message</span>
+                    </>
+                  )}
                 </button>
               </div>
             </form>
