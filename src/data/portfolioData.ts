@@ -1,0 +1,276 @@
+export interface NavItem {
+  id: string;
+  label: string;
+}
+
+export interface ServiceItem {
+  id: string;
+  title: string;
+  description: string;
+  icon: 'pen' | 'monitor' | 'layers' | 'printer' | 'gem';
+  deliverables: string[];
+  timeline: string;
+}
+
+export interface ProjectGalleryItem {
+  title: string;
+  image: string;
+}
+
+export interface ProjectItem {
+  id: string;
+  title: string;
+  categoryLine: string;
+  category:
+    | 'Logo Design'
+    | 'Brand Identity'
+    | 'Website Design'
+    | 'Social Media'
+    | 'Packaging Design'
+    | 'Brand Identity & Packaging Design'
+    | 'Print Media';
+  filterCategories?: string[];
+  image: string;
+  client: string;
+  year: string;
+  summary: string;
+  deliverables: string[];
+  tools: string[];
+  gallery?: ProjectGalleryItem[];
+}
+
+export interface SkillItem {
+  id: string;
+  name: string;
+  percentage: number;
+  badgeType: 'ps' | 'ai' | 'elementor' | 'wp' | 'branding' | 'ui';
+}
+
+export interface ProcessStep {
+  step: string;
+  title: string;
+  description: string;
+  icon: 'search' | 'pencil' | 'code' | 'check';
+}
+
+export const NAV_ITEMS: NavItem[] = [
+  { id: 'home', label: 'Home' },
+  { id: 'about', label: 'About' },
+  { id: 'services', label: 'Services' },
+  { id: 'portfolio', label: 'Portfolio' },
+  { id: 'skills', label: 'Skills' },
+  { id: 'contact', label: 'Contact' },
+];
+
+export const SERVICES: ServiceItem[] = [
+  {
+    id: 'logo-design',
+    title: 'Logo Design',
+    description: 'Unique and memorable logos that define your brand.',
+    icon: 'pen',
+    deliverables: ['Primary & Secondary Marks', 'Vector Source Files (AI, SVG, EPS)', 'Monochrome & Color Variations'],
+    timeline: '3–5 Days',
+  },
+  {
+    id: 'website-design',
+    title: 'Website Design',
+    description: 'Modern, responsive websites that look great and perform well.',
+    icon: 'monitor',
+    deliverables: ['Custom UI/UX Layout', 'WordPress & Elementor Build', 'Mobile-First Responsive Design'],
+    timeline: '1–2 Weeks',
+  },
+  {
+    id: 'social-media-design',
+    title: 'Social Media Design',
+    description: 'Engaging and on-brand content for all social platforms.',
+    icon: 'layers',
+    deliverables: ['Instagram & Facebook Post Kits', 'Carousel & Story Templates', 'Ad Creatives & Banners'],
+    timeline: '2–4 Days',
+  },
+  {
+    id: 'print-design',
+    title: 'Print Design',
+    description: 'Professional print materials like brochures, flyers, and business cards.',
+    icon: 'printer',
+    deliverables: ['Print-Ready CMYK Files', 'Business Cards & Stationery', 'Brochures, Flyers & Packaging'],
+    timeline: '3–5 Days',
+  },
+  {
+    id: 'visual-identity',
+    title: 'Visual Identity',
+    description: 'A complete and consistent brand look & feel across all platforms.',
+    icon: 'gem',
+    deliverables: ['Brand Style Guidelines', 'Color Palette & Typography', 'Complete Brand Collateral'],
+    timeline: '1–2 Weeks',
+  },
+];
+
+export const PROJECTS: ProjectItem[] = [
+  {
+    id: 'logo-folio',
+    title: 'Logo Folio',
+    categoryLine: 'Logo Design • Brand Marks • Typography • Visual Identity',
+    category: 'Logo Design',
+    image: '/images/logo-folio/cover-logo-folio.webp',
+    client: 'Selected Brand & Corporate Clients',
+    year: '2026',
+    summary:
+      'A curated collection of twelve bespoke logo marks and custom wordmarks spanning healthcare, hospitality, wellness, fashion, technology, and consumer brands—each crafted for memorability, scalability, and timeless visual clarity.',
+    deliverables: [
+      'Custom Brand Marks & Symbols',
+      'Bespoke Wordmarks & Typography',
+      'Scalable Vector Master Files (AI, SVG, EPS)',
+      'Color & Monochrome Logo Variations',
+    ],
+    tools: ['Adobe Illustrator', 'Typography', 'Brand Geometry'],
+    gallery: [
+      { title: 'Sai Heart Hospital', image: '/images/logo-folio/01-sai-heart-hospital.webp' },
+      { title: 'HEUPOSS', image: '/images/logo-folio/02-heuposs.webp' },
+      { title: 'Akiram', image: '/images/logo-folio/03-akiram.webp' },
+      { title: 'Barbent', image: '/images/logo-folio/04-barbent.webp' },
+      { title: 'Ourvita', image: '/images/logo-folio/05-ourvita.webp' },
+      { title: 'CRYST Hotels & Resorts', image: '/images/logo-folio/06-cryst-hotels-resorts.webp' },
+      { title: 'Alexan', image: '/images/logo-folio/07-alexan.webp' },
+      { title: 'Western', image: '/images/logo-folio/08-western.webp' },
+      { title: 'Sunplus', image: '/images/logo-folio/09-sunplus.webp' },
+      { title: 'TRESLR', image: '/images/logo-folio/10-treslr.webp' },
+      { title: 'VINOMA', image: '/images/logo-folio/11-vinoma.webp' },
+      { title: 'Mystishy', image: '/images/logo-folio/12-mystishy.webp' },
+    ],
+  },
+  {
+    id: 'nexora',
+    title: 'Nexora – Website Design',
+    categoryLine: 'Web Design • UI Design • WordPress',
+    category: 'Website Design',
+    image: '/images/nexora-mockup.jpg',
+    client: 'Nexora Digital Agency',
+    year: '2026',
+    summary:
+      'Designed and built a high-converting dark-mode corporate website for Nexora featuring warm ambient gradients, crisp visual hierarchy, and responsive WordPress architecture.',
+    deliverables: ['Full UI/UX Wireframes & Mockups', 'Custom WordPress & Elementor Theme', 'Speed & SEO Optimization'],
+    tools: ['UI Design', 'WordPress', 'Elementor', 'Photoshop'],
+  },
+  {
+    id: 'burger-delight',
+    title: 'Burger Delight – Social Media',
+    categoryLine: 'Social Media Design • Content Design',
+    category: 'Social Media',
+    image: '/images/burger-delight-mockup.jpg',
+    client: 'Burger Delight Kitchen',
+    year: '2026',
+    summary:
+      'Developed a mouth-watering social media campaign suite featuring bold typography, warm studio lighting treatments, and scroll-stopping Instagram ad creatives.',
+    deliverables: ['15+ Promotional Post Templates', 'Story & Reel Cover Graphics', 'Menu Highlight Carousels'],
+    tools: ['Adobe Photoshop', 'Adobe Illustrator'],
+  },
+  {
+    id: 'packaging-designs',
+    title: 'Packaging Designs',
+    categoryLine: 'Product Packaging • Label Design • Mockup Design',
+    category: 'Packaging Design',
+    image: '/images/maryam-organic/cover-brand-identity.jpg',
+    client: 'Multiple FMCG, Food & Skincare Brands',
+    year: '2026',
+    summary:
+      'A combined showcase of product packaging, label design, and 3D mockups across food, beverage, skincare, and consumer goods—including Arabian Dates, Strawberry Milkshake, Paneer Tikka Masala, Face Wash, Cookies, Ice Cream, Spices, Ketchup, LED Bulbs, Banana Chips, and Maryam Organic Hair Oil.',
+    deliverables: [
+      'Pouch, Box, Can & Tube Packaging',
+      'Print-Ready Die-Lines & Labels',
+      'Gift Box & Retail Display Mockups',
+      'Photorealistic 3D Product Presentations',
+    ],
+    tools: ['Adobe Illustrator', 'Adobe Photoshop', '3D Mockup'],
+    gallery: [
+      { title: 'Arabian Dates, Milkshake, Masala, Face Wash & Cookie', image: '/images/packaging-designs/food-personal-care-showcase.jpg' },
+      { title: 'Ice Cream, Chilli Powder, Ketchup, LED Bulb & Banana Chips', image: '/images/packaging-designs/snacks-condiments-showcase.jpg' },
+      { title: 'Product Packaging Mockup', image: '/images/maryam-organic/01-product-packaging.jpg' },
+      { title: 'Hair Oil Bottle & Label Design', image: '/images/maryam-organic/02-bottle-label-design.jpg' },
+      { title: 'Branded Shopping Bag', image: '/images/maryam-organic/04-branded-shopping-bag.jpg' },
+      { title: 'Premium Gift Box Packaging', image: '/images/maryam-organic/08-gift-box-packaging.jpg' },
+    ],
+  },
+  {
+    id: 'morning-nook-cafe',
+    title: 'Morning Nook Café – Brand Identity',
+    categoryLine: 'Logo Design • Visual Identity • Brand Packaging',
+    category: 'Brand Identity',
+    image: '/images/morning-nook-cafe-mockup.jpg',
+    client: 'Morning Nook Café',
+    year: '2026',
+    summary:
+      'Developed a warm, cohesive brand identity system for Morning Nook Café spanning a custom sunrise-and-coffee-cup emblem, bespoke pattern language, staff apparel, signage, stationery, and takeout packaging.',
+    deliverables: ['Logo & Brand Mark', 'Custom Brand Pattern', 'Apparel, Signage & Stationery', 'Cups, Bags & Bakery Box Packaging'],
+    tools: ['Adobe Illustrator', 'Adobe Photoshop'],
+    gallery: [
+      { title: 'Logo Design', image: '/images/morning-nook/01-logo-design.jpg' },
+      { title: 'Branded Cap', image: '/images/morning-nook/02-branded-cap.jpg' },
+      { title: 'Polo Shirt / Staff Uniform', image: '/images/morning-nook/03-polo-uniform.jpg' },
+      { title: 'Coffee Cup Design', image: '/images/morning-nook/04-coffee-cup.jpg' },
+      { title: 'Brand Pattern', image: '/images/morning-nook/05-brand-pattern.jpg' },
+      { title: 'Business Card Design', image: '/images/morning-nook/06-business-card.jpg' },
+      { title: 'Café Exterior Signage', image: '/images/morning-nook/07-exterior-signage.jpg' },
+      { title: 'Shopping Bag Design', image: '/images/morning-nook/08-shopping-bag.jpg' },
+      { title: 'Pastry Box Packaging', image: '/images/morning-nook/09-pastry-box.jpg' },
+    ],
+  },
+  {
+    id: 'print-media',
+    title: 'Print Media – Advertising & Marketing Design',
+    categoryLine: 'Brochure Design • Billboard Design • Standee Design',
+    category: 'Print Media',
+    image: '/images/print-media/brochure-design.jpg',
+    client: 'Multiple Commercial & Real Estate Brands',
+    year: '2026',
+    summary:
+      'Designed high-impact print and outdoor advertising collateral including multi-page interior design brochures, promotional roll-up standees, and large-format highway billboards crafted for maximum readability and brand recall.',
+    deliverables: [
+      'Multi-Spread Print Brochures',
+      'Roll-Up Standee Displays',
+      'Large-Format Outdoor Billboards',
+      'Print-Ready CMYK Production Files',
+    ],
+    tools: ['Adobe Illustrator', 'Adobe Photoshop', 'CorelDRAW'],
+    gallery: [
+      { title: 'Brochure Design', image: '/images/print-media/brochure-design.jpg' },
+      { title: 'Standee Design', image: '/images/print-media/standee-design.jpg' },
+      { title: 'Billboard Design', image: '/images/print-media/billboard-design.jpg' },
+    ],
+  },
+];
+
+export const SKILLS: SkillItem[] = [
+  { id: 'photoshop', name: 'Photoshop', percentage: 95, badgeType: 'ps' },
+  { id: 'wordpress', name: 'WordPress', percentage: 92, badgeType: 'wp' },
+  { id: 'illustrator', name: 'Illustrator', percentage: 90, badgeType: 'ai' },
+  { id: 'branding', name: 'Branding', percentage: 95, badgeType: 'branding' },
+  { id: 'elementor', name: 'Elementor', percentage: 88, badgeType: 'elementor' },
+  { id: 'ui-design', name: 'UI Design', percentage: 90, badgeType: 'ui' },
+];
+
+export const PROCESS_STEPS: ProcessStep[] = [
+  {
+    step: '01',
+    title: 'Discover',
+    description: 'Understand your goals, ideas, and requirements.',
+    icon: 'search',
+  },
+  {
+    step: '02',
+    title: 'Design',
+    description: 'Create modern and purpose-driven concepts.',
+    icon: 'pencil',
+  },
+  {
+    step: '03',
+    title: 'Develop',
+    description: 'Turn the design into a functional and polished solution.',
+    icon: 'code',
+  },
+  {
+    step: '04',
+    title: 'Deliver',
+    description: "Finalize, share, and ensure you're 100% satisfied.",
+    icon: 'check',
+  },
+];

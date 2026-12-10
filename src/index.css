@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: #080a0f;
+    color: #f4f4f5;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #080a0f;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  }
+}
+
+/* Custom Atmospheric Glows & Light Streaks */
+.bg-amber-atmosphere {
+  background:
+    radial-gradient(ellipse 48% 28% at 10% 4%, rgba(245, 158, 11, 0.28), transparent 70%),
+    radial-gradient(ellipse 40% 28% at 92% 14%, rgba(234, 138, 30, 0.24), transparent 70%),
+    radial-gradient(ellipse 35% 24% at 4% 52%, rgba(234, 138, 30, 0.20), transparent 70%),
+    radial-gradient(ellipse 38% 24% at 96% 42%, rgba(234, 138, 30, 0.22), transparent 70%),
+    radial-gradient(ellipse 42% 24% at 88% 78%, rgba(234, 138, 30, 0.20), transparent 70%),
+    radial-gradient(ellipse 45% 26% at 14% 92%, rgba(234, 138, 30, 0.16), transparent 70%);
+}
+
+.vertical-light-streaks {
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(245, 158, 11, 0) 0px,
+    rgba(245, 158, 11, 0) 14px,
+    rgba(245, 158, 11, 0.08) 18px,
+    rgba(245, 158, 11, 0) 24px
+  );
+  mask-image: radial-gradient(ellipse 50% 60% at 50% 50%, black 20%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse 50% 60% at 50% 50%, black 20%, transparent 75%);
+}
+
+.amber-text-gradient {
+  background: linear-gradient(135deg, #ffd07b 0%, #f59e0b 50%, #d97706 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.card-glass {
+  background: linear-gradient(180deg, rgba(22, 24, 31, 0.85) 0%, rgba(14, 16, 22, 0.92) 100%);
+  border: 1px solid rgba(245, 158, 11, 0.16);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 200, 120, 0.1),
+    0 12px 34px -14px rgba(0, 0, 0, 0.75);
+  transition: border-color 0.28s ease, box-shadow 0.28s ease, transform 0.28s ease;
+}
+
+.card-glass:hover {
+  border-color: rgba(245, 158, 11, 0.42);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 200, 120, 0.18),
+    0 16px 40px -12px rgba(245, 158, 11, 0.15);
+}
+
+.btn-amber-primary {
+  background: linear-gradient(135deg, #ffb443 0%, #ea8a1e 55%, #d97706 100%);
+  color: #0b0d12;
+  box-shadow:
+    0 8px 24px -4px rgba(245, 158, 11, 0.48),
+    inset 0 1px 1px rgba(255, 255, 255, 0.45);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.btn-amber-primary:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+  box-shadow:
+    0 12px 30px -4px rgba(245, 158, 11, 0.62),
+    inset 0 1px 1px rgba(255, 255, 255, 0.55);
+}
+
+.btn-amber-outline {
+  background: rgba(16, 19, 26, 0.72);
+  border: 1px solid rgba(245, 158, 11, 0.28);
+  color: #f4f4f5;
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-amber-outline:hover {
+  border-color: rgba(245, 158, 11, 0.6);
+  background: rgba(245, 158, 11, 0.08);
+  transform: translateY(-1px);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #080a0f;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(245, 158, 11, 0.28);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(245, 158, 11, 0.5);
+}
