@@ -47,7 +47,7 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
             {/* Curved decorative text badge matching screenshot */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -top-6 right-2 hidden h-28 w-28 opacity-75 sm:block lg:right-8"
+              className="pointer-events-none absolute -top-6 right-0 hidden h-28 w-28 opacity-75 xl:block xl:right-6"
             >
               <svg viewBox="0 0 120 120" className="h-full w-full animate-[spin_28s_linear_infinite]">
                 <defs>
@@ -69,9 +69,9 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
               </svg>
             </div>
 
-            <h1 className="font-display text-4xl font-bold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-[3.6rem]">
+            <h1 className="font-display max-w-full break-words pr-2 text-[2.15rem] font-bold leading-[1.14] tracking-tight text-white sm:text-5xl lg:text-[3.25rem] xl:text-[3.5rem]">
               Graphic &amp; Website
-              <span className="mt-1 block amber-text-gradient">Designer</span>
+              <span className="mt-1 block pb-1 pr-1 amber-text-gradient">Designer</span>
             </h1>
           </div>
 

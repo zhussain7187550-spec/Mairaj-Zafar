@@ -206,8 +206,8 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onRequestSimilarProject })
           )}
         </AnimatePresence>
 
-        {/* Portfolio Grid */}
-        <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
+        {/* Portfolio Grid (1-col mobile, 2-col tablet, 3-col desktop) */}
+        <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {filteredProjects.map((project, idx) => (
             <motion.article
               key={project.id}
